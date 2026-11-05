@@ -1,0 +1,115 @@
+{
+  "minLongEdge": 1000,
+  "photos": [
+    {
+      "src": "assets/life-at-tbc/01-carousel.jpg",
+      "width": 1516,
+      "height": 2000,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/02-carousel.jpg",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/03-carousel.jpg",
+      "width": 2000,
+      "height": 1500,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/04-carousel.JPG",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/05-carousel.JPG",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/06-carousel.JPG",
+      "width": 1333,
+      "height": 2000,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/07-carousel.JPG",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/08-carousel.JPG",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/09-carousel.JPG",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/10-carousel.JPG",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/11-carousel.JPG",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/12-carousel.JPG",
+      "width": 1333,
+      "height": 2000,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/13-carousel.JPG",
+      "width": 1333,
+      "height": 2000,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/14-carousel.JPG",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/15-carousel.JPG",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    },
+    {
+      "src": "assets/life-at-tbc/16-carousel.JPG",
+      "width": 2000,
+      "height": 1333,
+      "alt": "Life at Thatcham Baptist Church"
+    }
+  ],
+  "skipped": [
+    {
+      "file": "17-carousel.jpg",
+      "width": 373,
+      "height": 214,
+      "reason": "too small — longest edge 373px, minimum 1000px"
+    },
+    {
+      "file": "18-carousel.jpg",
+      "width": 805,
+      "height": 565,
+      "reason": "too small — longest edge 805px, minimum 1000px"
+    }
+  ]
+}
