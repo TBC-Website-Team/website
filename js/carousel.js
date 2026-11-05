@@ -1,7 +1,12 @@
 /* Photo carousel — loaded ONLY by who-we-are-preview.html.
    Dependency-free. Reads the photo list from the manifest built by
    scripts/build-carousel-manifest.mjs. The section stays hidden unless at
-   least one usable photo loads. */
+   least one usable photo loads.
+
+   One behaviour for everyone: photos are stacked and crossfade in place
+   (the .is-active slide is opaque). Nothing scrolls or moves sideways, so
+   there is no motion mode to detect — css/carousel.css only shortens the
+   fade for prefers-reduced-motion. */
 (function () {
   "use strict";
 
@@ -19,16 +24,13 @@
   var MIN_LONG_EDGE = 1000;                        // px; matches the build script
   var INTERVAL = parseInt(root.getAttribute("data-interval"), 10) || 4000;
   var PORTRAIT_MODE = root.getAttribute("data-portrait") || "fit"; // "fit" | "crop"
-  // Reduced-motion users still get autoplay, but slides crossfade in place
-  // instead of moving sideways ("fade" mode). Everyone else gets the slide.
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function isFade() { return reduceMotion.matches; }
+  var SWIPE_PX = 40;
 
   var slides = [];          // [{ el, img, backdrop, src }]
   var index = 0;
   var timer = null;
-  var state = { userPaused: false, hover: false, focus: false, touching: false, onScreen: true };
   var touchX = null;
+  var state = { userPaused: false, hover: false, keyboardFocus: false, touching: false, onScreen: true };
 
   /* ---------- Load manifest ---------- */
   var url = root.getAttribute("data-manifest") + "?v=" + (window.ASSET_VERSION || Date.now());
@@ -55,7 +57,6 @@
     photos.forEach(function (p) { addSlide(p); });
     renumber();
     section.hidden = false;
-    applyMode();
     loadAround(0);
     wire();
     sync();
@@ -125,6 +126,8 @@
     }
   }
 
+  // Only the current photo and its neighbours are fetched, so the next one is
+  // ready before it fades in.
   function load(i) {
     var s = slides[i];
     if (!s || s.img.getAttribute("src")) return;
@@ -144,7 +147,7 @@
     slide.el.remove();
     if (!slides.length) { section.hidden = true; stop(); return; }
     renumber();
-    goTo(Math.min(index, slides.length - 1), { instant: true });
+    goTo(Math.min(index, slides.length - 1));
   }
 
   function renumber() {
@@ -162,6 +165,7 @@
       dotsEl.appendChild(li);
     });
     root.classList.toggle("is-single", n < 2);
+    if (pauseBtn) pauseBtn.hidden = n < 2;
     markCurrent();
   }
 
@@ -172,22 +176,19 @@
       else dots[i].removeAttribute("aria-current");
     }
     slides.forEach(function (s, i) {
-      s.el.setAttribute("aria-hidden", i === index ? "false" : "true");
-      s.el.classList.toggle("is-active", i === index);
+      var on = i === index;
+      s.el.classList.toggle("is-active", on);   // drives the crossfade
+      s.el.setAttribute("aria-hidden", on ? "false" : "true");
     });
   }
 
   /* ---------- Navigation ---------- */
-  function goTo(i, opts) {
+  function goTo(i) {
     var n = slides.length;
     if (!n) return;
     index = ((i % n) + n) % n;
     loadAround(index);
-    if (!isFade()) {
-      var instant = opts && opts.instant;
-      track.scrollTo({ left: index * track.clientWidth, behavior: instant ? "auto" : "smooth" });
-    }
-    markCurrent();   // in fade mode the .is-active class drives the crossfade
+    markCurrent();
   }
 
   function userGo(i) {
@@ -196,45 +197,26 @@
     sync(); // restarts the countdown so a manual move gets a full interval
   }
 
-  // Follow native swipes / trackpad scrolling.
-  var rafPending = false;
-  function onScroll() {
-    if (rafPending || isFade()) return;
-    rafPending = true;
-    requestAnimationFrame(function () {
-      rafPending = false;
-      var w = track.clientWidth || 1;
-      var i = Math.round(track.scrollLeft / w);
-      if (i !== index && i >= 0 && i < slides.length) {
-        index = i;
-        loadAround(index);
-        markCurrent();
-      }
-    });
-  }
-
-  /* ---------- Slide vs fade mode ---------- */
-  function applyMode() {
-    root.classList.toggle("is-fade", isFade());
-    if (!isFade()) track.scrollTo({ left: index * track.clientWidth, behavior: "auto" });
-    markCurrent();
-  }
-
   /* ---------- Autoplay ---------- */
   function canAutoplay() {
-    return slides.length > 1 && !state.userPaused &&
-      !state.hover && !state.focus && !state.touching && state.onScreen && !document.hidden;
+    return slides.length > 1 && !state.userPaused && !state.hover &&
+      !state.keyboardFocus && !state.touching && state.onScreen && !document.hidden;
   }
   function stop() { clearTimeout(timer); timer = null; }
   function sync() {
     stop();
     if (canAutoplay()) timer = setTimeout(function () { goTo(index + 1); sync(); }, INTERVAL);
-    if (pauseBtn) pauseBtn.hidden = slides.length < 2;
+  }
+
+  // Pause while a keyboard user is inside the carousel — but NOT after a mouse
+  // click. (Pausing on any focus is what used to stop autoplay for good after
+  // someone clicked an arrow, a dot or the photo.)
+  function isKeyboardFocus(el) {
+    try { return !!el && el.matches(":focus-visible"); } catch (e) { return false; }
   }
 
   /* ---------- Events ---------- */
   function wire() {
-    track.addEventListener("scroll", onScroll, { passive: true });
     prevBtn.addEventListener("click", function () { userGo(index - 1); });
     nextBtn.addEventListener("click", function () { userGo(index + 1); });
 
@@ -250,10 +232,12 @@
 
     root.addEventListener("mouseenter", function () { state.hover = true; sync(); });
     root.addEventListener("mouseleave", function () { state.hover = false; sync(); });
-    root.addEventListener("focusin", function () { state.focus = true; sync(); });
+    root.addEventListener("focusin", function (e) { state.keyboardFocus = isKeyboardFocus(e.target); sync(); });
     root.addEventListener("focusout", function (e) {
-      if (!root.contains(e.relatedTarget)) { state.focus = false; sync(); }
+      if (!root.contains(e.relatedTarget)) { state.keyboardFocus = false; sync(); }
     });
+
+    // Swipe: a horizontal flick changes photo (it fades — nothing moves).
     track.addEventListener("touchstart", function (e) {
       state.touching = true;
       touchX = e.touches[0].clientX;
@@ -261,14 +245,10 @@
     }, { passive: true });
     track.addEventListener("touchend", function (e) {
       state.touching = false;
-      // Slide mode swipes natively via scroll-snap; fade mode has no scrolling,
-      // so turn a horizontal swipe into prev/next (photos fade, nothing moves).
-      if (isFade() && touchX !== null) {
-        var dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 40) { userGo(dx < 0 ? index + 1 : index - 1); touchX = null; return; }
-      }
+      var dx = touchX === null ? 0 : e.changedTouches[0].clientX - touchX;
       touchX = null;
-      sync();
+      if (Math.abs(dx) > SWIPE_PX) userGo(dx < 0 ? index + 1 : index - 1);
+      else sync();
     }, { passive: true });
     track.addEventListener("touchcancel", function () { state.touching = false; touchX = null; sync(); }, { passive: true });
 
@@ -282,9 +262,6 @@
     }
 
     document.addEventListener("visibilitychange", sync);
-    var onModeChange = function () { applyMode(); sync(); };
-    if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onModeChange);
-    else if (reduceMotion.addListener) reduceMotion.addListener(onModeChange);
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
@@ -292,12 +269,5 @@
         sync();
       }, { threshold: 0.5 }).observe(root);
     }
-
-    // Keep the current slide snapped after resizes / rotation.
-    var resizeT;
-    window.addEventListener("resize", function () {
-      clearTimeout(resizeT);
-      resizeT = setTimeout(function () { if (!isFade()) goTo(index, { instant: true }); }, 120);
-    });
   }
 })();

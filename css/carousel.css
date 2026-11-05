@@ -15,31 +15,31 @@
 }
 .photo-carousel:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; }
 
-/* Track: native horizontal scroll-snap = smooth touch swiping for free */
+/* Track: photos are stacked on top of each other and crossfade in place.
+   Nothing scrolls or slides, for anyone. */
 .photo-carousel__track {
-  display: flex;
+  position: relative;
   height: var(--pc-height);
   margin: 0; padding: 0; list-style: none;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
+  touch-action: pan-y;                       /* vertical page scroll still works; horizontal flicks = swipe */
 }
-.photo-carousel__track::-webkit-scrollbar { display: none; }
-@media (prefers-reduced-motion: reduce) { .photo-carousel__track { scroll-behavior: auto; } }
 
 .photo-carousel__slide {
-  position: relative;
-  flex: 0 0 100%;
-  height: 100%;
+  position: absolute; inset: 0;
   margin: 0;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   overflow: hidden;
   background: var(--line);
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+.photo-carousel__slide.is-active { opacity: 1; z-index: 1; }
+
+/* Reduced motion: a crossfade has no movement, so keep it — just quicker and
+   calmer. styles.css cuts ALL transitions to ~0 under reduced motion, which
+   would turn this into a hard cut, so restore a short fade explicitly. */
+@media (prefers-reduced-motion: reduce) {
+  .photo-carousel .photo-carousel__slide { transition: opacity .5s linear !important; }
 }
 
 /* Landscape: fill the band, centred crop, never stretched */
@@ -133,19 +133,3 @@
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-
-/* ---------- Fade mode (prefers-reduced-motion) ----------
-   Autoplay still runs, but photos crossfade in place — no sideways movement.
-   styles.css cuts every transition to ~0 under reduced motion; an opacity
-   fade isn't motion, so we restore it here (higher specificity + !important). */
-.photo-carousel.is-fade .photo-carousel__track {
-  position: relative;
-  overflow: hidden;
-  scroll-snap-type: none;
-}
-.photo-carousel.is-fade .photo-carousel__slide {
-  position: absolute; inset: 0;
-  opacity: 0;
-  transition: opacity .9s ease-in-out !important;
-}
-.photo-carousel.is-fade .photo-carousel__slide.is-active { opacity: 1; z-index: 1; }
