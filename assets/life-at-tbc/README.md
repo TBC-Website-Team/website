@@ -1,6 +1,6 @@
 # Life at TBC — carousel photos
 
-Photos for the carousel on `/who-we-are-preview` (trial page, not linked anywhere).
+Photos for the "Life at TBC" carousel on `/who-we-are`.
 
 1. Drop photos in this folder: **JPEG** (`.jpg`/`.jpeg`), PNG or WebP. iPhone HEIC must be exported as JPEG first.
 2. At least **1000px on the longest edge** — smaller ones are skipped (listed when you run step 3, and in the browser console).

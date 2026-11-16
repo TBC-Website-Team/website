@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Builds assets/life-at-tbc/manifest.json for the photo carousel on
-   who-we-are-preview.html.
+   who-we-are.html.
 
    Static hosting can't list a folder from the browser, so this script scans
    the folder, reads each image's real pixel size from its file header (no

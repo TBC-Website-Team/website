@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="js/site-version.js"></script>
   <script>document.write('<link rel="stylesheet" href="css/styles.css?v=' + ASSET_VERSION + '" />');</script>
+  <script>document.write('<link rel="stylesheet" href="css/carousel.css?v=' + ASSET_VERSION + '" />');</script>
   <link rel="icon" href="assets/logo/cropped-circle-cropped.png" />
 </head>
 <body>
@@ -84,6 +85,35 @@
             <p>Above all, we long to be a place where everyone can find life and hope through Jesus.</p>
             <a class="btn mt-1" href="visit.html">Plan a visit</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIFE AT TBC — photo carousel (css/carousel.css + js/carousel.js). Unhidden by the script once photos load. -->
+    <section class="section life-band" aria-labelledby="life-h" hidden>
+      <div class="wrap">
+        <div class="center reveal">
+          <span class="eyebrow">Life at TBC</span>
+          <h2 id="life-h">Our church family</h2>
+          <p class="lede narrow">Sundays, small groups, shared meals and everything in between.</p>
+        </div>
+        <div class="photo-carousel reveal mt-3" data-photo-carousel data-manifest="assets/life-at-tbc/manifest.json" data-interval="4000" data-portrait="fit"
+             role="region" aria-roledescription="carousel" aria-label="Photos of church life" tabindex="0">
+          <ul class="photo-carousel__track"></ul>
+          <button type="button" class="photo-carousel__btn photo-carousel__btn--prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="photo-carousel__btn photo-carousel__btn--next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="photo-carousel__bar">
+            <button type="button" class="photo-carousel__pause" aria-label="Pause slideshow" aria-pressed="false" hidden>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+            </button>
+            <ul class="photo-carousel__dots"></ul>
+          </div>
+          <p class="photo-carousel__live" aria-live="polite" aria-atomic="true"></p>
         </div>
       </div>
     </section>
@@ -257,5 +287,6 @@
   </nav>
 
   <script>document.write('<script src="js/main.js?v=' + ASSET_VERSION + '"><\/script>');</script>
+  <script>document.write('<script src="js/carousel.js?v=' + ASSET_VERSION + '"><\/script>');</script>
 </body>
 </html>

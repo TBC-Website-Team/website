@@ -1,4 +1,4 @@
-/* Photo carousel — loaded ONLY by who-we-are-preview.html.
+/* Photo carousel — loaded ONLY by who-we-are.html.
    Dependency-free. Reads the photo list from the manifest built by
    scripts/build-carousel-manifest.mjs. The section stays hidden unless at
    least one usable photo loads.

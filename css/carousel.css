@@ -1,4 +1,4 @@
-/* Photo carousel — loaded ONLY by who-we-are-preview.html.
+/* Photo carousel — loaded ONLY by who-we-are.html.
    Uses the design tokens from styles.css; adds no global rules. */
 
 .life-band { padding-top: 0; }               /* follows the story section on the same cream, so share its spacing */
