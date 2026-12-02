@@ -226,12 +226,13 @@ p  { margin: 0 0 1rem; text-wrap: pretty; -webkit-text-wrap: pretty; }
 
 @media (min-width: 1120px) {
   .nav {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    display: flex;
+    justify-content: space-between;
     flex: 1 1 0;
-    gap: clamp(.75rem, 1.2vw, 1rem);
+    gap: clamp(.3rem, .55vw, .65rem);
     align-items: center;
   }
+  .nav a { font-size: .88rem; white-space: nowrap; }
   .nav > a, .nav-group > a {
     display: flex;
     justify-content: center;
@@ -503,6 +504,106 @@ body { padding-bottom: 74px; } /* room for bar on mobile */
   font-family: var(--font-display); font-weight: 600; font-size: clamp(1.8rem, 6vw, 2.6rem);
   color: rgba(255,255,255,.92);
 }
+
+/* ---------- Christmas 2026 ---------- */
+body.christmas-page {
+  --cream: #f7f6ef;
+  --cream-2: #eef0e5;
+  --card: #fffdf8;
+  --ink-soft: #505b4e;
+  --line: #d9dece;
+  --clay: #315641;
+  --clay-dark: #244432;
+  --clay-soft: #e6ecdf;
+  --honey: #c3a258;
+  --sage: #697b55;
+  --sage-soft: #e6ebdf;
+}
+body.christmas-page .eyebrow { color: #806b37; }
+.nav a.christmas-nav-link,
+.mobile-nav a.christmas-nav-link { color: #b43b34; font-weight: 800; }
+.nav a.christmas-nav-link::after { background: #b43b34; }
+.nav a.christmas-nav-link:hover,
+.nav a.christmas-nav-link[aria-current="page"],
+.mobile-nav a.christmas-nav-link:hover,
+.mobile-nav a.christmas-nav-link[aria-current="page"] { color: #8f2d28; }
+body.christmas-page .christmas-banner { background: #101914; }
+body.christmas-page .christmas-banner img { display: block; width: 100%; height: auto; }
+body.christmas-page::before,
+body.christmas-page::after {
+  content: "❄";
+  position: fixed;
+  top: -8vh;
+  left: 0;
+  z-index: 20;
+  color: rgba(255,255,255,.68);
+  font-size: 18px;
+  pointer-events: none;
+  text-shadow: 9vw 14vh, 21vw 35vh, 36vw 8vh, 48vw 56vh, 62vw 22vh, 76vw 43vh,
+    89vw 12vh, 14vw 79vh, 31vw 61vh, 55vw 91vh, 71vw 72vh, 95vw 86vh,
+    4vw 31vh, 27vw 89vh, 40vw 42vh, 52vw 5vh, 67vw 58vh, 81vw 92vh,
+    97vw 64vh, 18vw 53vh, 45vw 77vh, 60vw 34vh;
+  animation: christmas-snowfall 34s linear infinite;
+}
+body.christmas-page::after {
+  color: rgba(255,255,255,.42);
+  font-size: 13px;
+  text-shadow: 5vw 46vh, 18vw 7vh, 29vw 88vh, 43vw 29vh, 57vw 68vh, 69vw 13vh,
+    83vw 52vh, 97vw 34vh, 11vw 98vh, 39vw 73vh, 64vw 95vh, 90vw 77vh,
+    2vw 68vh, 24vw 27vh, 35vw 49vh, 50vw 96vh, 73vw 83vh, 86vw 21vh,
+    99vw 8vh, 16vw 38vh, 47vw 61vh, 62vw 4vh;
+  animation-duration: 48s;
+  animation-delay: -23s;
+}
+@keyframes christmas-snowfall {
+  50% { transform: translate3d(2vw, 55vh, 0) rotate(180deg); }
+  100% { transform: translate3d(-2vw, 112vh, 0) rotate(360deg); }
+}
+body.christmas-page .service-card { border-top: 3px solid var(--honey); overflow: hidden; padding-top: 4rem; }
+body.christmas-page .service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(180deg, #fff 0%, #e8eff2 100%);
+  filter: drop-shadow(0 0 1px #ad936a) drop-shadow(0 2px 2px rgba(111,84,52,.52));
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 91% 40%, 82% 72%, 71% 38%, 60% 68%, 49% 35%, 38% 72%, 27% 42%, 16% 73%, 7% 48%, 0 66%);
+  transform-origin: top center;
+  animation: christmas-snow-build 8s ease-out both, christmas-snow-settle 4s ease-in-out 8s infinite alternate;
+}
+body.christmas-page .service-card:nth-child(2)::before {
+  transform-origin: top right;
+  animation: christmas-snow-build 8s ease-out both, christmas-snow-cap-slip 4s ease-in-out 1s 1 forwards;
+}
+@keyframes christmas-snow-build {
+  from { height: 20px; }
+  to { height: 40px; }
+}
+@keyframes christmas-snow-settle {
+  from { transform: translateY(0) scaleY(1); }
+  to { transform: translateY(1px) scaleY(1.05); }
+}
+@keyframes christmas-snow-cap-slip {
+  0% { transform: translate(0, 0) rotate(0); }
+  45% { transform: translate(4px, 6px) rotate(1deg); }
+  70%, 100% { transform: translate(12px, 20px) rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.christmas-page::before,
+  body.christmas-page::after { display: none; }
+  body.christmas-page .service-card::before { height: 40px; animation: none; }
+  body.christmas-page .service-card:nth-child(2)::before { height: 40px; animation: none; }
+}
+body.christmas-page .chip--clay { background: #f1ead4; border: 1px solid #d7c58c; color: #665321; }
+body.christmas-page .service-card > .chip + .christmas-service { margin-top: 1rem; }
+body.christmas-page .christmas-service + .christmas-service { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 1.2rem; }
+body.christmas-page .christmas-service .service-card__time { font-size: 1.05rem; }
+body.christmas-page .christmas-service h3 { font-size: 1.2rem; margin-bottom: 0; }
+body.christmas-page .christmas-desserts__photo { margin: 0; }
+body.christmas-page .christmas-desserts__photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+
 .person__photo--anne img {
   object-fit: contain;
   object-position: center center;
