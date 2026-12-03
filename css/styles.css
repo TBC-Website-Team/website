@@ -603,6 +603,11 @@ body.christmas-page .christmas-service .service-card__time { font-size: 1.05rem;
 body.christmas-page .christmas-service h3 { font-size: 1.2rem; margin-bottom: 0; }
 body.christmas-page .christmas-desserts__photo { margin: 0; }
 body.christmas-page .christmas-desserts__photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+body.christmas-page .christmas-event__poster { display: flex; justify-content: center; margin: 0; }
+body.christmas-page .christmas-event__poster img { display: block; width: auto; max-width: 100%; max-height: 20rem; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+@media (max-width: 859px) {
+  body.christmas-page .christmas-event__poster img { max-height: 14rem; }
+}
 
 .person__photo--anne img {
   object-fit: contain;
