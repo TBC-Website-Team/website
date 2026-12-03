@@ -492,6 +492,7 @@ body { padding-bottom: 74px; } /* room for bar on mobile */
 }
 .event-card h3 { margin: 0 0 .2rem; font-size: 1.2rem; }
 .event-card p { margin: 0; color: var(--ink-soft); font-size: .98rem; }
+.event-card__children { margin: .8rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
 .tag {
   display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em;
   text-transform: uppercase; color: var(--sage); margin-top: .5rem;
