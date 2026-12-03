@@ -32,6 +32,7 @@ Supporting files:
 
 - `css/styles.css` — the whole design system (colours, type, components, responsive, animation)
 - `js/main.js` — mobile nav, scroll-in animations, What's On day filter, demo form handling
+- `partials/alpha-highlight.html` — the shared Alpha highlight used on What's On and New to Faith
 - `vercel.json` — clean URLs + sensible caching headers
 
 No build step. No dependencies. Just HTML, CSS and a little vanilla JavaScript.
@@ -40,7 +41,7 @@ No build step. No dependencies. Just HTML, CSS and a little vanilla JavaScript.
 
 ## Run it locally
 
-Open `index.html` in a browser — that's it. Or serve it for nicer URLs:
+Serve the site locally so shared HTML sections and live content can load:
 
 ```bash
 npx serve .   # then visit http://localhost:3000

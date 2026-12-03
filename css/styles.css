@@ -395,8 +395,14 @@ body { padding-bottom: 74px; } /* room for bar on mobile */
 /* Feature (image + text) */
 .feature { display: grid; gap: clamp(1.6rem, 4vw, 3rem); align-items: center; }
 .feature--single { max-width: min(960px, 100%); margin-inline: auto; width: 100%; }
+.event-poster { display: flex; justify-content: center; margin: 0; }
+.event-poster img { display: block; width: auto; max-width: 100%; max-height: 20rem; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+@media (max-width: 859px) {
+  .event-poster img { max-height: 14rem; }
+}
 @media (min-width: 860px) {
   .feature { grid-template-columns: 1fr 1fr; }
+  .ark-ade-feature { min-height: 36rem; }
   .feature--reverse .feature__media { order: 2; }
 }
 
@@ -462,7 +468,7 @@ body { padding-bottom: 74px; } /* room for bar on mobile */
 .day-group, .event-card { margin-bottom: 2.4rem; scroll-margin-top: 90px; }
 .day-group__head { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1rem; }
 .day-group__head h2 { margin: 0; }
-.section[id] { scroll-margin-top: 90px; }
+.section[id], .alpha-highlight-slot { scroll-margin-top: 90px; }
 .services { align-items: start; }
 .services > .service-card { align-self: start; }
 .day-group__head .count { color: var(--ink-soft); font-weight: 600; font-size: .9rem; }
@@ -842,20 +848,6 @@ body.christmas-page .christmas-event__poster img { display: block; width: auto; 
   box-shadow: 0 10px 30px rgba(193,91,51,.15);
 }
 
-/* "New" highlight — sage-tinted variant so it reads as distinct from the clay featured card.
-   Used for the time-limited Sunday Night Service trial. Remove the card to retire it. */
-.notice-card--new {
-  background: linear-gradient(135deg, var(--sage-soft) 0%, var(--card) 100%);
-  border: 2px solid var(--sage);
-  border-left: 5px solid var(--sage);
-}
-.notice-card--new::before { background: radial-gradient(circle, rgba(124,138,107,.12) 0%, transparent 70%); }
-.notice-card--new h3 { color: #4a5740; }
-.notice-card--new .notice-card__date { color: #5f6e4c; }
-.notice-card--new:hover {
-  border-color: #6a785b;
-  box-shadow: 0 10px 30px rgba(124,138,107,.18);
-}
 .notice-card__badge {
   align-self: flex-start;
   display: inline-flex; align-items: center; gap: .35rem;

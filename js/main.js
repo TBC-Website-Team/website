@@ -25,20 +25,47 @@
   }
 
   /* ---- Scroll-in reveal ---- */
-  var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && reveals.length) {
-    var io = new IntersectionObserver(function (entries) {
+  var revealObserver = null;
+  if ("IntersectionObserver" in window) {
+    revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("in");
-          io.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("in"); });
   }
+
+  function observeReveals(root) {
+    root.querySelectorAll(".reveal").forEach(function (el) {
+      if (revealObserver) revealObserver.observe(el);
+      else el.classList.add("in");
+    });
+  }
+  observeReveals(document);
+
+  /* ---- Shared HTML includes ---- */
+  document.querySelectorAll("[data-include]").forEach(function (container) {
+    var path = container.getAttribute("data-include");
+    var url = new URL(path, document.baseURI);
+    if (window.ASSET_VERSION) url.searchParams.set("v", window.ASSET_VERSION);
+    fetch(url.href).then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.text();
+    }).then(function (html) {
+      if (!html.trim()) throw new Error("The included file is empty");
+      container.innerHTML = html;
+      container.removeAttribute("aria-busy");
+      observeReveals(container);
+      document.dispatchEvent(new Event("tbc:include-loaded"));
+    }).catch(function (error) {
+      container.removeAttribute("aria-busy");
+      container.setAttribute("role", "alert");
+      container.textContent = "This content could not be loaded. Please try again later.";
+      console.error("[includes] Failed to load " + path, error);
+    });
+  });
 
   /* ---- What's On day filter ---- */
   var filterBtns = document.querySelectorAll(".filter-btn");
@@ -105,6 +132,7 @@
 
   window.addEventListener('load', adjustHashScroll);
   window.addEventListener('hashchange', function () { setTimeout(adjustHashScroll, 0); });
+  document.addEventListener('tbc:include-loaded', function () { setTimeout(adjustHashScroll, 50); });
   // Re-run adjust after the feed renders (the feed inserts content above the rhythm)
   document.addEventListener('tbc:feed-rendered', function () { setTimeout(adjustHashScroll, 50); });
 })();
