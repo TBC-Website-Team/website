@@ -6,20 +6,20 @@
 
 /* ---------- Design tokens ---------- */
 :root {
-  /* Warm, natural palette — soft earth tones + one confident accent */
-  --cream:        #FBF6EE;   /* page background */
-  --cream-2:      #F4EADB;   /* soft sand, alt sections */
-  --card:         #FFFDF9;   /* card surface */
+  /* Winter palette — muted evergreen, warm ivory, and antique gold */
+  --cream:        #f7f6ef;   /* page background */
+  --cream-2:      #eef0e5;   /* soft sand, alt sections */
+  --card:         #fffdf8;   /* card surface */
   --ink:          #2C2723;   /* warm near-black text (not heavy black) */
-  --ink-soft:     #5C544C;   /* secondary text */
-  --line:         #E7DBC8;   /* hairlines / borders */
+  --ink-soft:     #505b4e;   /* secondary text */
+  --line:         #d9dece;   /* hairlines / borders */
 
-  --clay:         #C15B33;   /* confident accent — warm terracotta */
-  --clay-dark:    #A64A28;   /* accent hover */
-  --clay-soft:    #F5E2D6;   /* accent tint bg */
-  --honey:        #E3A34A;   /* warm secondary */
-  --sage:         #7C8A6B;   /* gentle green for balance */
-  --sage-soft:    #E7ECE0;
+  --clay:         #315641;   /* evergreen accent */
+  --clay-dark:    #244432;   /* accent hover */
+  --clay-soft:    #e6ecdf;   /* accent tint bg */
+  --honey:        #c3a258;   /* antique gold */
+  --sage:         #697b55;   /* gentle green for balance */
+  --sage-soft:    #e6ebdf;
 
   --radius:       18px;
   --radius-lg:    28px;
@@ -133,7 +133,7 @@ p  { margin: 0 0 1rem; text-wrap: pretty; -webkit-text-wrap: pretty; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(251, 246, 238, .82);
+  background: rgba(247, 246, 239, .82);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--line);
@@ -506,20 +506,7 @@ body { padding-bottom: 74px; } /* room for bar on mobile */
 }
 
 /* ---------- Christmas 2026 ---------- */
-body.christmas-page {
-  --cream: #f7f6ef;
-  --cream-2: #eef0e5;
-  --card: #fffdf8;
-  --ink-soft: #505b4e;
-  --line: #d9dece;
-  --clay: #315641;
-  --clay-dark: #244432;
-  --clay-soft: #e6ecdf;
-  --honey: #c3a258;
-  --sage: #697b55;
-  --sage-soft: #e6ebdf;
-}
-body.christmas-page .eyebrow { color: #806b37; }
+.eyebrow { color: #806b37; }
 .nav a.christmas-nav-link,
 .mobile-nav a.christmas-nav-link { color: #b43b34; font-weight: 800; }
 .nav a.christmas-nav-link::after { background: #b43b34; }
@@ -529,8 +516,8 @@ body.christmas-page .eyebrow { color: #806b37; }
 .mobile-nav a.christmas-nav-link[aria-current="page"] { color: #8f2d28; }
 body.christmas-page .christmas-banner { background: #101914; }
 body.christmas-page .christmas-banner img { display: block; width: 100%; height: auto; }
-body.christmas-page::before,
-body.christmas-page::after {
+body::before,
+body::after {
   content: "❄";
   position: fixed;
   top: -8vh;
@@ -545,7 +532,7 @@ body.christmas-page::after {
     97vw 64vh, 18vw 53vh, 45vw 77vh, 60vw 34vh;
   animation: christmas-snowfall 34s linear infinite;
 }
-body.christmas-page::after {
+body::after {
   color: rgba(255,255,255,.42);
   font-size: 13px;
   text-shadow: 5vw 46vh, 18vw 7vh, 29vw 88vh, 43vw 29vh, 57vw 68vh, 69vw 13vh,
@@ -559,8 +546,8 @@ body.christmas-page::after {
   50% { transform: translate3d(2vw, 55vh, 0) rotate(180deg); }
   100% { transform: translate3d(-2vw, 112vh, 0) rotate(360deg); }
 }
-body.christmas-page .service-card { border-top: 3px solid var(--honey); overflow: hidden; padding-top: 4rem; }
-body.christmas-page .service-card::before {
+.service-card { border-top: 3px solid var(--honey); overflow: hidden; padding-top: 4rem; }
+.service-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -573,7 +560,7 @@ body.christmas-page .service-card::before {
   transform-origin: top center;
   animation: christmas-snow-build 8s ease-out both, christmas-snow-settle 4s ease-in-out 8s infinite alternate;
 }
-body.christmas-page .service-card:nth-child(2)::before {
+.service-card:nth-child(2)::before {
   transform-origin: top right;
   animation: christmas-snow-build 8s ease-out both, christmas-snow-cap-slip 4s ease-in-out 1s 1 forwards;
 }
@@ -591,12 +578,12 @@ body.christmas-page .service-card:nth-child(2)::before {
   70%, 100% { transform: translate(12px, 20px) rotate(3deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  body.christmas-page::before,
-  body.christmas-page::after { display: none; }
-  body.christmas-page .service-card::before { height: 40px; animation: none; }
-  body.christmas-page .service-card:nth-child(2)::before { height: 40px; animation: none; }
+  body::before,
+  body::after { display: none; }
+  .service-card::before,
+  .service-card:nth-child(2)::before { height: 40px; animation: none; }
 }
-body.christmas-page .chip--clay { background: #f1ead4; border: 1px solid #d7c58c; color: #665321; }
+.chip--clay { background: #f1ead4; border: 1px solid #d7c58c; color: #665321; }
 body.christmas-page .service-card > .chip + .christmas-service { margin-top: 1rem; }
 body.christmas-page .christmas-service + .christmas-service { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 1.2rem; }
 body.christmas-page .christmas-service .service-card__time { font-size: 1.05rem; }
