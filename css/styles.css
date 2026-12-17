@@ -410,6 +410,7 @@ body { padding-bottom: 74px; } /* room for bar on mobile */
 @media (min-width: 860px) {
   .feature { grid-template-columns: 1fr 1fr; }
   .ark-ade-feature { min-height: 36rem; }
+  .course-feature { min-height: 0; }
   .feature--reverse .feature__media { order: 2; }
 }
 
