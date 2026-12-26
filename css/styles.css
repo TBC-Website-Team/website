@@ -529,13 +529,6 @@ body.christmas-page {
   --sage-soft: #e6ebdf;
 }
 body.christmas-page .eyebrow { color: #806b37; }
-.nav a.christmas-nav-link,
-.mobile-nav a.christmas-nav-link { color: #b43b34; font-weight: 800; }
-.nav a.christmas-nav-link::after { background: #b43b34; }
-.nav a.christmas-nav-link:hover,
-.nav a.christmas-nav-link[aria-current="page"],
-.mobile-nav a.christmas-nav-link:hover,
-.mobile-nav a.christmas-nav-link[aria-current="page"] { color: #8f2d28; }
 body.christmas-page .christmas-banner { background: #101914; }
 body.christmas-page .christmas-banner img { display: block; width: 100%; height: auto; }
 body.christmas-page::before,
