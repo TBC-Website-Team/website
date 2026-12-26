@@ -1054,6 +1054,7 @@ body.christmas-page .christmas-event__poster img { display: block; width: auto; 
   padding: 1.2rem 1.3rem; color: #45503a;
 }
 .aside-box--sand { background: var(--cream-2); border-color: var(--line); color: var(--ink-soft); }
+.aside-box--cream { background: var(--cream); border-color: var(--line); color: var(--ink-soft); }
 .aside-box h3 { font-size: 1.1rem; margin-bottom: .4rem; }
 .aside-box p:last-child { margin-bottom: 0; }
 
