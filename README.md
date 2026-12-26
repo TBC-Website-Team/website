@@ -31,7 +31,8 @@ buttons and the fixed mobile action bar. Hiring, Safeguarding and Our Links live
 Supporting files:
 
 - `css/styles.css` — the whole design system (colours, type, components, responsive, animation)
-- `js/main.js` — mobile nav, scroll-in animations, What's On day filter, demo form handling
+- `js/main.js` — mobile nav, shared HTML includes, scroll-in animations, What's On day filter, demo form handling
+- `partials/footer.html` — the shared site footer included on every page
 - `partials/alpha-highlight.html` — the shared Alpha highlight used on What's On and New to Faith
 - `vercel.json` — clean URLs + sensible caching headers
 

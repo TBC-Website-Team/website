@@ -4,9 +4,12 @@
   "use strict";
 
   /* ---- Current year in footer ---- */
-  document.querySelectorAll("[data-year]").forEach(function (el) {
-    el.textContent = new Date().getFullYear();
-  });
+  function setCurrentYear(root) {
+    root.querySelectorAll("[data-year]").forEach(function (el) {
+      el.textContent = new Date().getFullYear();
+    });
+  }
+  setCurrentYear(document);
 
   /* ---- Mobile nav drawer ---- */
   var toggle = document.querySelector(".nav-toggle");
@@ -56,6 +59,7 @@
     }).then(function (html) {
       if (!html.trim()) throw new Error("The included file is empty");
       container.innerHTML = html;
+      setCurrentYear(container);
       container.removeAttribute("aria-busy");
       observeReveals(container);
       document.dispatchEvent(new Event("tbc:include-loaded"));
