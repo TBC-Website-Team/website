@@ -24,14 +24,16 @@ another to be active disciples of Jesus.”**
 | Safeguarding | `safeguarding.html` | Designated persons + policy download |
 | Our Links | `links.html` | Denominational, local and partner links |
 
-Primary navigation keeps to six items (Home, Who We Are, What's On, The Team, Visit, Give). The three
-key actions — **Plan a Visit · Watch Live · Give** — are reachable from anywhere via the header
-buttons and the fixed mobile action bar. Hiring, Safeguarding and Our Links live in the footer.
+The desktop and mobile primary navigation are shared through separate partials, preserving their
+different layouts and active-page states. The Visit link appears on the Visit page. The three key
+actions — **Plan a Visit · Watch Live · Give** — are reachable from anywhere via the header buttons
+and the fixed mobile action bar. Hiring, Safeguarding and Our Links live in the footer.
 
 Supporting files:
 
 - `css/styles.css` — the whole design system (colours, type, components, responsive, animation)
 - `js/main.js` — mobile nav, shared HTML includes, scroll-in animations, What's On day filter, demo form handling
+- `partials/nav-desktop.html` and `partials/nav-mobile.html` — shared desktop and mobile navigation
 - `partials/footer.html` — the shared site footer included on every page
 - `partials/alpha-highlight.html` — the shared Alpha highlight used on What's On and New to Faith
 - `vercel.json` — clean URLs + sensible caching headers

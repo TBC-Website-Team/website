@@ -22,19 +22,7 @@
         <span class="brand__mark" aria-hidden="true"><img src="assets/logo/Logo-Orange-White.png" alt="" loading="eager" /></span>
         <span><span class="brand__name">Thatcham Baptist</span><span class="brand__sub">Church</span></span>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="index.html">Home</a>
-        <div class="nav-group">
-          <a href="who-we-are.html">Who We Are</a>
-          <div class="nav-submenu"><a href="team.html">The Team</a></div>
-        </div>
-        <a href="whats-on.html">What's On</a>
-        <a href="new-to-faith.html">New to Faith</a>
-        <a href="small-groups.html">Small Groups</a>
-        <a href="visit.html" aria-current="page">Visit</a>
-        <a href="give.html">Give</a>
-        <a href="life-events.html">Life Events</a>
-      </nav>
+      <nav class="nav" aria-label="Primary" data-include="partials/nav-desktop.html" aria-busy="true"></nav>
       <div class="header-cta">
         <a class="btn btn--ghost" href="https://www.youtube.com/@ThatchamBaptistChurch/streams" target="_blank" rel="noopener">Watch Live</a>
         <a class="btn" href="visit.html">Plan a Visit</a>
@@ -44,21 +32,7 @@
         <svg class="icon-close" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <div class="mobile-nav" id="mobile-nav">
-      <a href="index.html">Home</a>
-      <a href="who-we-are.html">Who We Are</a>
-      <a class="mobile-nav__sublink" href="team.html">The Team</a>
-      <a href="whats-on.html">What's On</a>
-      <a href="new-to-faith.html">New to Faith</a>
-      <a href="small-groups.html">Small Groups</a>
-      <a href="visit.html" aria-current="page">Visit</a>
-      <a href="give.html">Give</a>
-      <a href="life-events.html">Life Events</a>
-      <div class="mobile-cta">
-        <a class="btn" href="visit.html">Plan a Visit</a>
-        <a class="btn btn--ghost" href="https://www.youtube.com/@ThatchamBaptistChurch/streams" target="_blank" rel="noopener">Watch Live</a>
-      </div>
-    </div>
+    <div class="mobile-nav" id="mobile-nav" data-include="partials/nav-mobile.html" aria-busy="true"></div>
   </header>
 
   <main id="main">
@@ -92,7 +66,7 @@
     <!-- LIVESTREAM NOTICE -->
     <section class="section--tight">
       <div class="wrap narrow" style="max-width:760px">
-        <div class="aside-box reveal">
+        <div class="aside-box aside-box--sand reveal">
           <h3>A note about our livestream</h3>
           <p>We livestream the morning service on YouTube so those who can't be there in person can still join in. The camera mainly faces the front, and the <strong>front two rows may occasionally appear on camera</strong> — if you'd rather not be filmed, simply sit further back. <strong>Under-18s are never intentionally filmed.</strong> Do ask the welcome team if you have any questions.</p>
         </div>
@@ -173,7 +147,7 @@
     <!-- CHURCHSUITE -->
     <section class="section bg-sand">
       <div class="wrap">
-        <div class="callout callout--sage reveal center">
+        <div class="callout callout--cream reveal center">
           <h2>Stay connected</h2>
           <p>We use <strong>ChurchSuite</strong> to help our church family stay in the loop — with events, groups, rotas and giving all in one place. Once you're settled in, we'll help you get set up.</p>
           <div class="pill-row" style="justify-content:center;margin-top:1.2rem">
