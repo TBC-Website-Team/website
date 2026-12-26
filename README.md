@@ -29,9 +29,16 @@ different layouts and active-page states. The Visit link appears on the Visit pa
 actions — **Plan a Visit · Watch Live · Give** — are reachable from anywhere via the header buttons
 and the fixed mobile action bar. Hiring, Safeguarding and Our Links live in the footer.
 
+Theme colors use semantic `--color-*` tokens in `css/styles.css`. `js/site-theme.js` sets the shared
+`TBC_SITE_THEME` value on the document before stylesheets load; it is currently set to `christmas`.
+Set it to `normal` to restore the normal palette across every page. Existing component token names
+remain aliases to the semantic palette. Christmas-only snow and winter photo treatments are scoped
+to that theme; selected photos use the `christmas-photo` class.
+
 Supporting files:
 
 - `css/styles.css` — the whole design system (colours, type, components, responsive, animation)
+- `js/site-theme.js` — shared site-wide theme setting, applied before stylesheets load
 - `js/main.js` — mobile nav, shared HTML includes, scroll-in animations, What's On day filter, demo form handling
 - `partials/nav-desktop.html` and `partials/nav-mobile.html` — shared desktop and mobile navigation
 - `partials/footer.html` — the shared site footer included on every page
